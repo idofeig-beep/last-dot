@@ -1388,7 +1388,7 @@ function frame(now){
 function step(dt){
   if(window.__LD.bot)window.__LD.bot();
   if(!S.paused)keyMove(dt);
-  {const tx=clamp(M.x,0,W),ty=clamp(M.y,0,H),dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy),mx=(S.focusOn?440:5000)*U*dt;
+  {const tx=clamp(M.x,0,W),ty=clamp(M.y,0,H),dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy),mx=(S.focusOn?1300:5000)*U*dt;
    if(S.paused){}else if(d<=mx||S.state!=='play'){P.x=tx;P.y=ty;}else{P.x+=dx/d*mx;P.y+=dy/d*mx;}}
   S.focusVis=lerp(S.focusVis,S.focusOn?1:0,Math.min(1,dt*8));S.slowPulse+=dt;playerSize();
   if(!S.paused){S.trail.push({x:P.x,y:P.y});if(S.trail.length>16)S.trail.shift();}
