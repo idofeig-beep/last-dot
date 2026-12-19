@@ -50,7 +50,7 @@ addEventListener('pointerdown',e=>{M.x=e.clientX;M.y=e.clientY;M.clicked=true;if
 addEventListener('pointerup',e=>{if(e.button===0)M.down=false;});
 addEventListener('contextmenu',e=>e.preventDefault());
 const KEYS={};const KMAP={w:'u',arrowup:'u',s:'d',arrowdown:'d',a:'l',arrowleft:'l',d:'r',arrowright:'r'};
-addEventListener('keydown',e=>{if(e.key===' '){KEYS.slow=true;e.preventDefault();return;}const k=KMAP[e.key.toLowerCase()];if(k){KEYS[k]=true;e.preventDefault();Snd.init();}});
+addEventListener('keydown',e=>{if(e.key===' '){KEYS.slow=true;e.preventDefault();Snd.init();if(!e.repeat&&(S.paused||(S.state!=='play'&&S.state!=='intro')))M.clicked=true;return;}const k=KMAP[e.key.toLowerCase()];if(k){KEYS[k]=true;e.preventDefault();Snd.init();}});
 addEventListener('keyup',e=>{if(e.key===' ')KEYS.slow=false;const k=KMAP[e.key.toLowerCase()];if(k)KEYS[k]=false;});
 addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false;M.down=false;});
 function keyMove(dt){
